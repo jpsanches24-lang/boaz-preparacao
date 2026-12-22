@@ -21,7 +21,8 @@
 <script>
 const supabaseReady=!!(window.supabase&&window.BOAZ_SUPABASE_URL&&window.BOAZ_SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-const sb=supabaseReady?window.supabase.createClient(window.BOAZ_SUPABASE_URL,window.BOAZ_SUPABASE_KEY):null;
+const normalizedSupabaseUrl=(()=>{try{return new URL(String(window.BOAZ_SUPABASE_URL||'').trim()).origin}catch(e){return ''}})();
+const sb=supabaseReady&&normalizedSupabaseUrl?window.supabase.createClient(normalizedSupabaseUrl,window.BOAZ_SUPABASE_KEY):null;
 const stages=[{id:'waiting',name:'AGUARDANDO'},{id:'doing',name:'EM PREPARAÇÃO'},{id:'review',name:'CONFERÊNCIA'},{id:'ready',name:'PRONTO PARA VENDA'}];
 const employees=['A definir','Gustavo','Leandro','Arthur','Cleber','Murilo','João Paulo','Felipe Jorge','Pablo','Bruno Borges'];
 const serviceNames=['Lavagem completa','Polimento','Higienização interna','Revisão mecânica','Revisão elétrica','Verificação de pneus','Combustível','Fotos para anúncio'];

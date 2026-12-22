@@ -1,4 +1,4 @@
-name: Deploy BOAZ Preparacao
+name: Deploy BOAZ Preparacao # redeploy Supabase config
 on:
   push:
     branches: [main]

@@ -24,6 +24,8 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
+          SUPABASE_URL="${SUPABASE_URL%/}"
+          SUPABASE_URL="${SUPABASE_URL%/rest/v1}"
           cat > supabase-config.js <<EOF
           window.BOAZ_SUPABASE_URL = "${SUPABASE_URL}";
           window.BOAZ_SUPABASE_KEY = "${SUPABASE_PUBLISHABLE_KEY}";
